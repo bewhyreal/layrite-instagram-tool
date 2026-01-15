@@ -1,26 +1,248 @@
 @import "tailwindcss";
 
+/* Layrite Marka Renkleri */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Ana Renkler */
+  --layrite-red: #C41E3A;
+  --layrite-red-dark: #9A1830;
+  --layrite-red-light: #E85A6F;
+  --layrite-black: #1A1A1A;
+  --layrite-cream: #F5F0E8;
+  --layrite-gold: #D4AF37;
+  
+  /* UI Renkleri */
+  --background: #F5F0E8;
+  --foreground: #1A1A1A;
+  --card-bg: #FFFFFF;
+  --card-border: #E5E0D8;
+  --muted: #6B6B6B;
+  --success: #22C55E;
+  --warning: #F59E0B;
+  --error: #EF4444;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-layrite-red: var(--layrite-red);
+  --color-layrite-red-dark: var(--layrite-red-dark);
+  --color-layrite-red-light: var(--layrite-red-light);
+  --color-layrite-black: var(--layrite-black);
+  --color-layrite-cream: var(--layrite-cream);
+  --color-layrite-gold: var(--layrite-gold);
+  --color-card-bg: var(--card-bg);
+  --color-card-border: var(--card-border);
+  --color-muted: var(--muted);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  --font-sans: "Bebas Neue", "Oswald", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
 }
 
+/* Dark Mode */
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #0F0F0F;
+    --foreground: #F5F0E8;
+    --card-bg: #1A1A1A;
+    --card-border: #2A2A2A;
+    --muted: #9A9A9A;
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--card-border);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--layrite-red);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--layrite-red-dark);
+}
+
+/* Animasyonlar */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 5px rgba(196, 30, 58, 0.3); }
+  50% { box-shadow: 0 0 20px rgba(196, 30, 58, 0.6); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+.animate-slide-in {
+  animation: slideIn 0.4s ease-out forwards;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s infinite;
+}
+
+.animate-spin-slow {
+  animation: spin 3s linear infinite;
+}
+
+/* Buton Stilleri */
+.btn-primary {
+  background: linear-gradient(135deg, var(--layrite-red) 0%, var(--layrite-red-dark) 100%);
+  color: white;
+  padding: 12px 32px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(196, 30, 58, 0.4);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--layrite-red);
+  padding: 12px 32px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  border: 2px solid var(--layrite-red);
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.btn-secondary:hover {
+  background: var(--layrite-red);
+  color: white;
+}
+
+/* Kart Stilleri */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 24px;
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+}
+
+/* Input Stilleri */
+.input-field {
+  width: 100%;
+  padding: 16px 20px;
+  border: 2px solid var(--card-border);
+  border-radius: 12px;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  background: var(--card-bg);
+  color: var(--foreground);
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: var(--layrite-red);
+  box-shadow: 0 0 0 4px rgba(196, 30, 58, 0.1);
+}
+
+.input-field::placeholder {
+  color: var(--muted);
+}
+
+/* Adım Göstergesi */
+.step-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.step-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--card-border);
+  transition: all 0.3s ease;
+}
+
+.step-dot.active {
+  background: var(--layrite-red);
+  box-shadow: 0 0 10px rgba(196, 30, 58, 0.5);
+}
+
+.step-dot.completed {
+  background: var(--success);
+}
+
+.step-line {
+  flex: 1;
+  height: 2px;
+  background: var(--card-border);
+  transition: all 0.3s ease;
+}
+
+.step-line.completed {
+  background: var(--success);
+}
+
+/* Vintage Pattern Background */
+.vintage-pattern {
+  background-color: var(--background);
+  background-image: 
+    radial-gradient(circle at 25px 25px, var(--card-border) 2%, transparent 0%),
+    radial-gradient(circle at 75px 75px, var(--card-border) 2%, transparent 0%);
+  background-size: 100px 100px;
+}
+
+/* Barber Stripes */
+.barber-stripes {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--layrite-red),
+    var(--layrite-red) 10px,
+    white 10px,
+    white 20px,
+    #1E40AF 20px,
+    #1E40AF 30px
+  );
 }

@@ -1,0 +1,40 @@
+# Netlify yapılandırma dosyası
+# Next.js App Router için optimize edilmiş ayarlar
+
+[build]
+  # Build komutu
+  command = "npm run build"
+  # Publish dizini (Next.js için)
+  publish = ".next"
+
+# Next.js için Netlify plugin
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+# Environment variables (production için)
+[build.environment]
+  NODE_VERSION = "20"
+  NPM_FLAGS = "--legacy-peer-deps"
+
+# Redirect kuralları (SPA için)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+  conditions = {Role = ["admin"]}
+
+# Headers (güvenlik ve cache)
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
+    X-Content-Type-Options = "nosniff"
+
+# API routes için
+[[headers]]
+  for = "/api/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
+    Access-Control-Allow-Methods = "GET, POST, OPTIONS"
+    Access-Control-Allow-Headers = "Content-Type"
